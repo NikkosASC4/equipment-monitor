@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Monitor.api.Data;
+using Monitor.api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
@@ -16,6 +17,14 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
+app.MapGet("/equipment", async (MonitorDbContext db) =>
+    await db.Equipment.ToListAsync());
+app.MapPost("/equipment", async (Equipment equipment, MonitorDbContext db) =>
+{
+    db.Equipment.Add(equipment);
+    await db.SaveChangesAsync();
+    return Results.Created($"/equipment/{equipment.Id}", equipment);
+});
 app.Run();
 
 public partial class Program { }
