@@ -35,7 +35,8 @@ Requires  .NET 10 SDK and Docker
 
 1. Install the EF tool: `dotnet tool install --global dotnet-ef`
 2. Create your env file : `cp .env.example .env`
-3. Store the connection string outside the repo:
+3. Run docker compose up -d
+4. Store the connection string outside the repo:
    `dotnet user-secrets set "ConnectionStrings:MonitorDb" "Server=localhost,1433;Database=MonitorDb;User Id=sa;Password=Dev_Passw0rd!2026;TrustServerCertificate=True" --project src/Monitor.api`
 5. Create the tables from the models: `dotnet ef database update --project src/Monitor.api`
 6. Start the API: `dotnet run --project src/Monitor.api`
