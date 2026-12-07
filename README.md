@@ -11,14 +11,23 @@ A project to rebuild my hands-on skills.
 - GitHub Actions
 
 **WHAT IT DOES**
+
 12/7/26 - Create equipment and list it back
+
 _Example_
+
 curl -X POST http://localhost:5291/equipment -H "Content-Type: application/json" -d '{"name":"Pump 1","location":"Building A"}'
+
 _Result_
+
 {"id":1,"name":"Pump 1","location":"Building A","sensors":[]}
+
 _Example_
+
 curl http://localhost:5291/equipment
+
 _Result_
+
 [{"id":1,"name":"Pump 1","location":"Building A","sensors":[]}]
 
 **RUN IT**
