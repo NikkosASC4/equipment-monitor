@@ -48,9 +48,13 @@ Check on another terminal: `curl http://localhost:5291/health` returns `{"status
 **ENDPOINTS**
 
 METHOD| PATH | DESCRIPTION
+
 GET| /health | Health Check
+
 GET| /equipment | List all equipment
+
 POST| /equipment | Create equipment
+
 
 **TESTS AND CI**
 
