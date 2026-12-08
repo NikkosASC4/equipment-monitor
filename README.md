@@ -31,6 +31,7 @@ _Result_
 [{"id":1,"name":"Pump 1","location":"Building A","sensors":[]}]
 
 **RUN IT**
+
 Requires  .NET 10 SDK and Docker
 
 1. Install the EF tool: `dotnet tool install --global dotnet-ef`
@@ -45,16 +46,19 @@ You should see `Now listening on: http://localhost:5291`.
 Check on another terminal: `curl http://localhost:5291/health` returns `{"status":"healthy"}`.
 
 **ENDPOINTS**
+
 METHOD| PATH | DESCRIPTION
 GET| /health | Health Check
 GET| /equipment | List all equipment
 POST| /equipment | Create equipment
 
 **TESTS AND CI**
+
 'dotnet test' runs xUnit tests (currently only /health)
 Github actions builds and tests on every push to main and pull request
 
 **WHATS NEXT**
+
 - Sensor Endpoints
 - Tests for equipment endpoints
 - input validation
